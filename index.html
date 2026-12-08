@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="La Compagnie des Lousticks crée des spectacles jeune public pour les enfants et celles et ceux qui les accompagnent. À l'affiche : Y + Y = Cœur, dès 7 ans.">
+<meta property="og:title" content="La Compagnie des Lousticks">
+<meta property="og:description" content="La Compagnie des Lousticks crée des spectacles jeune public pour les enfants et celles et ceux qui les accompagnent. À l'affiche : Y + Y = Cœur, dès 7 ans.">
+<meta property="og:image" content="img/affiche-yy-coeur.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>La Compagnie des Lousticks · Théâtre jeune public</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Oswald:wght@500;600;700&family=Poppins:wght@700&display=swap">
+<style>
+/* Layout : en-tête collant à onglets, chaque onglet = une "page" avec sous-menu de sections ; teinte coucher de soleil du spectacle + greige du logo */
+:root{
+  --bg:#f6f2ee; --surface:#ffffff; --fg:#2b2624; --muted:#6e625c;
+  --greige:#b9ada0; --greige-soft:#e7e0d8;
+  --sunset:#c4501f; --ember:#7a2418; --dusk:#1f1715;
+  --line:#e0d7cf;
+  --display:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1412; --surface:#241c19; --fg:#f2ebe5; --muted:#b5a79e;
+  --greige:#8f8478; --greige-soft:#332a26; --sunset:#ec7a45; --ember:#f0a27a; --dusk:#0f0b0a; --line:#3a2f2b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1412; --surface:#241c19; --fg:#f2ebe5; --muted:#b5a79e;
+  --greige:#8f8478; --greige-soft:#332a26; --sunset:#ec7a45; --ember:#f0a27a; --dusk:#0f0b0a; --line:#3a2f2b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+a{color:var(--sunset)}
+:focus-visible{outline:3px solid var(--sunset);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sunset)}
+
+/* En-tête */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:12px}
+.bar .logo{justify-self:start}
+.logo{display:block;background:#fff;border-radius:10px;padding:4px 8px;border:0;cursor:pointer}
+.logo img{display:block;height:44px;width:auto}
+nav.main{display:flex;gap:6px;justify-self:center;background:var(--greige-soft);padding:6px;border-radius:999px}
+nav.main button{font:700 1.3rem "Oswald","Arial Narrow",var(--display);letter-spacing:.01em;background:none;border:0;color:var(--fg);padding:10px 22px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+nav.main button:hover{background:var(--surface);transform:translateY(-2px)}
+nav.main button[aria-current="page"]{background:#e2672f;color:#14100e;transform:rotate(-2deg);box-shadow:0 6px 16px #c4501f40}
+@media (max-width:1060px) and (min-width:821px){nav.main button{font-size:1.1rem;padding:9px 14px}}
+.burger{display:none;font:700 1rem var(--display);background:var(--greige-soft);color:var(--fg);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.sub{border-top:1px solid var(--line);overflow-x:auto}
+.sub .wrap{display:flex;justify-content:safe center;gap:6px;padding-block:8px;white-space:nowrap}
+.sub a{font-size:.92rem;text-decoration:none;color:var(--muted);padding:4px 12px;border-radius:999px;border:1px solid var(--line)}
+.sub a:hover{color:var(--fg);border-color:var(--greige)}
+@media (max-width:820px){
+  .bar{display:flex;justify-content:space-between}
+  .burger{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  nav.main.open{display:flex}
+  nav.main{border-radius:0;background:var(--surface);gap:4px}
+  nav.main button{text-align:left;font-size:1.4rem;transform:none!important}
+  .logo img{height:36px}
+}
+
+section.page{padding-block:0 72px}
+.block{padding-block:56px 0;display:grid;gap:20px;scroll-margin-top:140px}
+.lead{font-size:1.15rem;max-width:62ch;color:var(--muted)}
+
+/* Accueil : grand logotype + avant-propos */
+.intro{padding-block:0 24px;scroll-margin-top:140px}
+.hero{scroll-margin-top:140px}
+.intro .wrap{display:grid;gap:40px}
+.titleband{background:#e2672f;color:#14100e;padding-block:clamp(28px,6vw,56px);margin-bottom:8px}
+.titleband .wrap{display:block}
+.intro > .wrap{padding-top:40px}
+.intro .foreword{border-top:0;padding-top:0}
+.pagetitle{font-family:"Oswald","Arial Narrow",var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,6.8rem);line-height:1.02;letter-spacing:-.005em;color:#14100e;margin:0}
+.foreword{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;border-top:2px solid var(--fg);padding-top:28px}
+.foreword .lead{color:var(--fg)}
+.foreword p+p{margin-top:14px}
+@media (max-width:820px){.foreword{grid-template-columns:1fr;gap:12px}.intro{padding-block:0 8px}}
+
+/* Accueil : bandeau spectacle */
+.hero{background:var(--dusk);color:#f6e9df;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,#e0662b88,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:56px;position:relative;z-index:1}
+.hero .showtitle{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.hero .eyebrow{color:#f3a06f}
+.hero p.tag{font-size:1.15rem;color:#e6d2c4;max-width:46ch}
+.hero img{border-radius:6px;box-shadow:0 24px 60px #0008;width:100%;max-width:100%;aspect-ratio:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 .85rem var(--display);padding:5px 12px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff33}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 1rem var(--display);padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:#e2672f;color:#1b100c}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.dark{background:var(--fg);color:var(--bg)}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:36px}.hero img{max-width:420px}}
+
+/* Listes de dates */
+.dates{display:grid;border-top:2px solid var(--fg)}
+.date{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.day{font-family:var(--display);line-height:1;text-align:center}
+.day b{display:block;font-size:2rem;font-weight:800}
+.day span{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.date .info{min-width:0}
+.date .info strong{font-family:var(--display);font-size:1.1rem}
+.date .info small{display:block;color:var(--muted);font-size:.92rem}
+.pill{font:700 .75rem var(--display);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.pub{background:#e2672f22;color:var(--sunset);border:1px solid var(--sunset)}
+.pill.sco{background:var(--greige-soft);color:var(--fg);border:1px solid var(--greige)}
+@media (max-width:520px){.date{grid-template-columns:60px 1fr}.date .pill{grid-column:2;justify-self:start}.day b{font-size:1.6rem}}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}
+
+.news{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--line)}
+.news time{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.newsletter{background:var(--greige);color:#211b19;border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.newsletter h3{font-size:1.5rem}
+.newsletter form{display:flex;gap:8px;flex-wrap:wrap}
+.newsletter input{font:inherit;padding:11px 14px;border-radius:999px;border:0;min-width:0;width:240px;max-width:100%;background:#fff;color:#211b19}
+@media (max-width:820px){.newsletter{grid-template-columns:1fr}}
+
+/* Compagnie */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.member{display:grid;gap:4px}
+.avatar{aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--greige-soft);display:grid;place-items:center;font:800 2rem var(--display);color:var(--greige);width:96px;margin-bottom:8px}
+.member small{color:var(--muted)}
+.logos{display:flex;flex-wrap:wrap;gap:12px}
+.logos span{padding:14px 20px;border:1px dashed var(--greige);border-radius:10px;color:var(--muted);font-size:.92rem}
+blockquote{margin:0;border-left:3px solid var(--sunset);padding-left:16px;font-family:var(--display);font-size:1.15rem;font-weight:500}
+blockquote cite{display:block;font:400 .9rem var(--body);color:var(--muted);margin-top:6px;font-style:normal}
+
+/* Spectacles */
+.show{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:36px;align-items:start}
+.show img{width:100%;border-radius:8px;aspect-ratio:1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.facts dd{margin:0;font:800 1.3rem var(--display)}
+dl{margin:0}
+.credits{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.95rem}
+.credits dt{color:var(--muted)}
+.credits dd{margin:0}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dl small{color:var(--muted);display:block}
+@media (max-width:820px){.show{grid-template-columns:1fr}.show img{max-width:420px}}
+
+.dlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlcard{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.dlcard p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.dlcard{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:24px}
+.dlmeta{font-size:.85rem!important;letter-spacing:.04em}
+.dlact{justify-self:end}
+@media (max-width:620px){.dlcard{grid-template-columns:auto minmax(0,1fr)}.dlact{grid-column:1/-1;justify-self:start}}
+.dltype{width:52px;height:64px;display:grid;place-items:end center;padding-bottom:8px;border-radius:6px 16px 6px 6px;background:var(--sunset);color:#fff;font:800 .8rem var(--display);letter-spacing:.08em}
+@media (max-width:820px){.dlgrid{grid-template-columns:1fr}}
+/* Agenda filtres */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:700 .95rem var(--display);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.empty{color:var(--muted);padding:20px 0}
+
+/* Contact */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:700 1rem var(--display);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--sunset);border-color:var(--sunset);color:#fff}
+form.contact{display:grid;gap:14px;max-width:620px}
+form.contact .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){form.contact .row{grid-template-columns:1fr}}
+label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;font-weight:400;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);width:100%}
+textarea{min-height:130px;resize:vertical}
+.ok{background:var(--greige-soft);border-radius:12px;padding:16px}
+.coords{display:grid;gap:14px}
+.coords .k{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.copy{font:700 .8rem var(--display);border:1px solid var(--line);background:none;color:var(--fg);padding:3px 10px;border-radius:999px;cursor:pointer;margin-left:6px}
+
+footer{background:var(--dusk);color:#d9c8bc;padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer small{color:#a8968b}
+@media (prefers-reduced-motion:no-preference){section.page:not([hidden]){animation:in .35s ease}@keyframes in{from{opacity:.4;transform:translateY(6px)}}}
+
+/* ===== Identité orange (palette de Gennaro) =====
+   Bandes de la palette en motif récurrent, titres en Oswald comme le logo, aplats francs. */
+:root{
+  --p1:#FBE9E7; --p2:#FDC591; --p3:#FFA951; --p4:#FB8C00; --p5:#F57C00; --p6:#E65100; --p7:#BF360C;
+  --ink:#2a1206;
+  --bg:#FFF6F2; --surface:#FFFFFF; --fg:#2a1206; --muted:#7a4a33;
+  --greige:#FFA951; --greige-soft:#FDE3CC; --sunset:#E65100; --ember:#BF360C; --dusk:#BF360C; --line:#F6D3BC;
+  --display:"Oswald","Arial Narrow",system-ui,sans-serif;
+  --stripes:linear-gradient(90deg,var(--p1) 0 14.3%,var(--p2) 0 28.6%,var(--p3) 0 42.9%,var(--p4) 0 57.1%,var(--p5) 0 71.4%,var(--p6) 0 85.7%,var(--p7) 0);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1d0d06; --surface:#2a140a; --fg:#FBE9E7; --muted:#F0B98F; --greige:#FFA951; --greige-soft:#3a1d0f;
+  --sunset:#FFA951; --ember:#FDC591; --dusk:#7a2208; --line:#4a2512; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d0d06; --surface:#2a140a; --fg:#FBE9E7; --muted:#F0B98F; --greige:#FFA951; --greige-soft:#3a1d0f;
+  --sunset:#FFA951; --ember:#FDC591; --dusk:#7a2208; --line:#4a2512; color-scheme:dark}
+
+html,body{overflow-anchor:none}
+h1,h2,h3{font-weight:700;letter-spacing:.005em}
+h2{font-size:clamp(2rem,5vw,3.1rem);text-transform:uppercase;line-height:1.02}
+h3{font-size:1.35rem}
+.eyebrow{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:.95rem;display:inline-block;justify-self:start;background:var(--p3);color:var(--ink);padding:3px 12px;border-radius:999px;transform:rotate(-2deg);align-self:start}
+
+/* En-tête */
+header{background:var(--surface);border-bottom:0}
+header::after{content:"";display:block;height:7px;background:var(--stripes)}
+nav.main{background:var(--p2)}
+nav.main button{color:var(--ink)}
+nav.main button:hover{background:var(--p1)}
+nav.main button[aria-current="page"]{background:var(--p7);color:var(--p1);box-shadow:0 6px 16px #BF360C55}
+.burger{background:var(--p4);color:var(--ink)}
+.sub{border-top:0;background:var(--p1)}
+.sub a{color:var(--ink);border-color:var(--p2);background:#fff8}
+.sub a:hover{background:var(--p3);border-color:var(--p3);color:var(--ink)}
+@media (max-width:820px){nav.main{background:var(--surface)}}
+
+/* Titre d'accueil */
+.titleband{background:var(--p4);position:relative;overflow:hidden;margin-bottom:0}
+.titleband::before{content:"";position:absolute;right:-6vw;top:50%;width:min(46vw,520px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,var(--p3) 0 38%,var(--p5) 38% 56%,var(--p6) 56% 72%,var(--p7) 72%);opacity:.9}
+.titleband .wrap{position:relative}
+.pagetitle{color:var(--ink);text-transform:uppercase;text-shadow:.05em .05em 0 var(--p2);max-width:13ch}
+.titleband::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:var(--stripes)}
+.foreword{border-top:0}
+
+/* Retours des spectateurs */
+.reviews{columns:3 300px;column-gap:20px}
+.rev{break-inside:avoid;margin:0 0 20px;padding:26px 24px 20px;border-radius:22px;background:var(--p2);color:var(--ink);position:relative;display:grid;gap:14px}
+.rev::before{content:"“";font:700 4.5rem/1 var(--display);position:absolute;top:-6px;right:18px;color:var(--p6);opacity:.55}
+.rev blockquote{border:0;padding:0;margin:0;font:500 1.12rem/1.45 var(--body);color:inherit}
+.rev figcaption{font:600 1rem var(--display);letter-spacing:.02em}
+.rev figcaption::before{content:"";display:inline-block;width:22px;height:3px;background:currentColor;vertical-align:middle;margin-right:8px}
+.rev:nth-child(5n+1){background:var(--p5)}
+.rev:nth-child(5n+1) blockquote{font:600 1.4rem/1.25 var(--display)}
+.rev:nth-child(5n+2){background:var(--p1)}
+.rev:nth-child(5n+3){background:var(--p3)}
+.rev:nth-child(5n+4){background:var(--p7);color:var(--p1)}
+.rev:nth-child(5n+4)::before{color:var(--p3)}
+.rev:nth-child(odd){transform:rotate(-.6deg)}.rev:nth-child(even){transform:rotate(.6deg)}
+/* Bandeau spectacle */
+.hero{background:var(--p7);color:var(--p1)}
+.hero::after{background:radial-gradient(closest-side,#FFA95188,transparent)}
+.hero .showtitle{text-transform:uppercase;font-weight:700;color:var(--p1)}
+.hero .eyebrow{color:var(--ink);background:var(--p2)}
+.hero p.tag{color:#FFE3D2}
+.hero img{border-radius:16px;transform:rotate(2deg);box-shadow:14px 14px 0 var(--p4),0 24px 50px #0006}
+.chip{background:#FBE9E71f;border-color:#FBE9E766}
+
+/* Boutons */
+.btn{font-size:1.1rem;letter-spacing:.01em;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--p3);color:var(--ink);box-shadow:0 4px 0 var(--p6)}
+.btn.dark{background:var(--p6);color:#fff;box-shadow:0 4px 0 var(--p7)}
+
+/* Blocs */
+.dates{border-top:4px solid var(--p5)}
+.day b{color:var(--p6)}
+.pill.pub{background:var(--p4);color:var(--ink);border-color:var(--p4)}
+.pill.sco{background:var(--p2);color:var(--ink);border-color:var(--p2)}
+.news{border-top:4px solid var(--p4)}
+.news:nth-child(2){border-color:var(--p6)}.news:nth-child(3){border-color:var(--p3)}
+.newsletter{background:var(--p5);color:var(--ink);position:relative;overflow:hidden}
+.newsletter::after{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--stripes)}
+.card{background:var(--greige-soft);border:0;border-radius:20px}
+.grid3 .card:nth-child(2){background:var(--p2);color:var(--ink)}
+.grid3 .card:nth-child(3){background:var(--p3);color:var(--ink)}
+.avatar{color:var(--ink);background:var(--p3);font-family:var(--display);font-weight:700}
+.member:nth-child(7n+2) .avatar{background:var(--p2)}
+.member:nth-child(7n+3) .avatar{background:var(--p4)}
+.member:nth-child(7n+4) .avatar{background:var(--p5)}
+.member:nth-child(7n+5) .avatar{background:var(--p6);color:#fff}
+.member:nth-child(7n+6) .avatar{background:var(--p7);color:var(--p1)}
+.member:nth-child(7n+7) .avatar{background:var(--p1)}
+.avatar.photo{width:150px;padding:0;overflow:hidden;border:4px solid var(--p3);background:#fff}
+.avatar.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.member:nth-child(7n+2) .avatar.photo{border-color:var(--p2)}
+.member:nth-child(7n+3) .avatar.photo{border-color:var(--p4)}
+.member:nth-child(7n+4) .avatar.photo{border-color:var(--p5)}
+.member:nth-child(7n+5) .avatar.photo{border-color:var(--p6)}
+.member:nth-child(7n+6) .avatar.photo{border-color:var(--p7)}
+.member:nth-child(7n+7) .avatar.photo{border-color:var(--p1)}
+.member{justify-items:center;text-align:center}
+.member strong{font-family:var(--display);font-size:1.2rem}
+.team{gap:28px 16px}
+.partners{--logo-bg:transparent;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,40px);background:var(--logo-bg);border-radius:20px;padding:8px 0}
+.partner{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center}
+.partner img{display:block;height:auto;max-height:56px;width:auto;max-width:100%;object-fit:contain}
+.partner img.sq{max-height:88px}
+@media (max-width:640px){.partners{flex-wrap:wrap;justify-content:center;gap:18px 26px}.partner img{max-height:40px}.partner img.sq{max-height:64px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .partners{--logo-bg:#FBE9E7;padding:16px 24px}}
+:root[data-theme="dark"] .partners{--logo-bg:#FBE9E7;padding:16px 24px}
+blockquote{border-left:6px solid var(--p4);font-size:1.3rem}
+.facts{border:0;background:var(--p2);color:var(--ink)}
+.facts div{border-right:2px solid var(--p1)}
+.facts dt{color:#7a3a14}
+.facts dd{font-weight:700;font-size:1.5rem}
+.show img{border-radius:16px;box-shadow:12px 12px 0 var(--p3)}
+.dlcard{border:0;background:var(--greige-soft);border-radius:20px}
+.dltype{background:var(--p6);font-family:var(--display)}
+#s-presentation .dltype{background:var(--p4);color:var(--ink)}
+#s-technique .dltype{background:var(--p7)}
+.filters button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:var(--p6);border-color:var(--p6);color:#fff}
+.coords .k{color:var(--sunset)}
+.mailband{background:var(--p5);color:var(--ink);border-radius:22px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;position:relative;overflow:hidden}
+.mailband::after{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--stripes)}
+.mailband h3{font-size:1.6rem}
+.mailline{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mail{font:600 clamp(1.05rem,2.4vw,1.4rem) var(--display);color:var(--ink);overflow-wrap:anywhere;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:820px){.mailband{grid-template-columns:1fr}}
+.fmail{color:var(--p2);font-weight:700;overflow-wrap:anywhere}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+.cbox{border-radius:24px;padding:30px 28px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden}
+.cbox h3{font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.cval{font:700 clamp(1.15rem,2.2vw,1.6rem)/1.2 var(--display);overflow-wrap:normal;margin:0}
+.cmail{background:var(--p5);color:var(--ink)}
+.cmail .cval{color:var(--ink)}
+.cmail::after{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--stripes)}
+.cdiff{background:var(--p7);color:var(--p1)}
+.cdiff .cval{text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--p3)}
+.cnote{opacity:.9}
+@media (max-width:820px){.cgrid{grid-template-columns:1fr}}
+a.cval,.mail,.fmail{text-decoration:none}
+a.cval:hover,.mail:hover,.fmail:hover{text-decoration:none;opacity:.85}
+.nego{background:var(--p4);color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:12px;position:relative;overflow:hidden;transform:rotate(-.5deg)}
+.nego::after{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--stripes)}
+.nego-big{font:700 clamp(2rem,5vw,3.2rem)/1 var(--display);text-transform:uppercase;margin-top:6px}
+.nego p{font-size:1.15rem;max-width:60ch}
+.nego-contact{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:#FFF6F2cc;border-radius:16px;padding:12px 16px;justify-self:start}
+.nego-contact strong{font-family:var(--display);font-size:1.1rem}
+.nego-contact .copy{border-color:var(--ink);color:var(--ink)}
+.copyme{all:unset;box-sizing:border-box;cursor:copy;position:relative;display:inline;overflow-wrap:anywhere}
+.mail.copyme{font:600 clamp(1.05rem,2.4vw,1.4rem) var(--display);color:var(--ink)}
+.cval.copyme{font:700 clamp(1.15rem,2.2vw,1.6rem)/1.2 var(--display);color:var(--ink);display:block;overflow-wrap:normal}
+.fmail.copyme{color:var(--p2);font-weight:700}
+.copyme:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.copyme:hover{opacity:.85}
+.tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);background:var(--ink);color:var(--p1);font:700 .85rem var(--body);padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.tip.on{opacity:1;transform:translate(-50%,0)}
+.fmail .tip{background:var(--p1);color:var(--ink);left:calc(100% + 10px);bottom:auto;top:50%;transform:translate(-4px,-50%)}
+.fmail .tip.on{transform:translate(0,-50%)}
+footer{background:var(--p7);color:var(--p1);position:relative;padding-top:46px}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--stripes)}
+footer small{color:#FDC591}
+footer strong{color:var(--p1)!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <button class="logo" data-go="accueil" aria-label="Accueil"><img src="img/logo.jpg" alt="La Compagnie des Lousticks"></button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Navigation principale">
+      <button data-go="accueil">Accueil</button>
+      <button data-go="compagnie">Compagnie</button>
+      <button data-go="spectacles">Spectacles</button>
+      <button data-go="agenda">Agenda</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+  </div>
+  <div class="sub"><div class="wrap" id="subnav"></div></div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="page" id="accueil" data-subs="a-intro:Qui sommes-nous|a-affiche:À l'affiche|a-dates:Prochaines dates|a-actus:Retours des spectateurs|a-contact:Nous écrire">
+  <div class="intro" id="a-intro">
+    <div class="titleband"><div class="wrap"><h1 class="pagetitle">La Compagnie des Lousticks</h1></div></div>
+    <div class="wrap">
+      <div class="foreword">
+        <span class="eyebrow">Avant-propos</span>
+        <div>
+          <p class="lead">Nous créons des spectacles jeune public qui parlent aux enfants… et à toutes celles et ceux qui les accompagnent : parents, grands-parents, enseignants.</p>
+          <p class="lead">Sur scène, nous voulons ouvrir des espaces de douceur, d’écoute et de rencontre, où chacun peut se sentir accueilli tel qu’il est. Et parce que le rire aide à apprivoiser bien des choses, notre mot code, c’est l’humour !</p>
+          <p class="lead">Comme le théâtre appartient à tous, nos spectacles voyagent en salle, en bibliothèque et directement dans les écoles, au plus près du quotidien des enfants.</p>
+          <div class="btns" style="margin-top:22px"><button class="btn dark" data-go="compagnie">Découvrir la compagnie</button><button class="btn ghost" data-go="spectacles">Nos spectacles</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero" id="a-affiche">
+    <div class="wrap">
+      <div style="display:grid;gap:20px">
+        <span class="eyebrow">À l'affiche · Tournée en cours de programmation</span>
+        <h2 class="showtitle">Y + Y = Cœur</h2>
+        <p class="tag">Juliette découvre un livre mystérieux qui prend vie sous ses yeux. Guidée par Sacha, une chaussette bavarde et farfelue, elle apprend à écouter ce qui se passe dans son cœur.</p>
+        <div class="chips"><span class="chip">7 à 12 ans</span><span class="chip">45 min</span><span class="chip">Création 2025</span></div>
+        <div class="btns"><button class="btn primary" data-go="spectacles">Découvrir le spectacle</button><button class="btn ghost" data-go="agenda">Voir les dates</button></div>
+      </div>
+      <img src="img/affiche-yy-coeur.jpg" alt="Affiche du spectacle : une fillette marche main dans la main avec une chaussette dans un parc au coucher du soleil">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="block" id="a-dates">
+      <span class="eyebrow">Prochaines dates</span>
+      <div class="dates" id="next"></div>
+      <div><button class="btn dark" data-go="agenda">Tout l'agenda</button></div>
+    </div>
+    <div class="block" id="a-actus">
+      <span class="eyebrow">Y + Y = Cœur</span>
+      <h2>Retours de nos spectateurs</h2>
+      <div class="reviews">
+        <figure class="rev"><blockquote>Une histoire émouvante qui vous fait éclater de rire et pleurer par moments, car elle vous prend au cœur. Il est important qu’on puisse parler d’amour, de peur, de frissons sans avoir peur d’être jugé. Une belle rencontre qui pourrait changer une vie.</blockquote><figcaption>Luc B. et Fiona C.</figcaption></figure>
+        <figure class="rev"><blockquote>Bravo !! Une vraie pépite pour tous les âges !</blockquote><figcaption>Marie-Laure B.</figcaption></figure>
+        <figure class="rev"><blockquote>Mes filles m’ont rejoué toute la pièce. Elles étaient vraiment dedans : elles imaginent une vieille chaussette toute trouée qui parle, trop marrante !</blockquote><figcaption>Jérôme R.</figcaption></figure>
+        <figure class="rev"><blockquote>Nous y sommes allés avec nos enfants qui viennent d’avoir 6 ans : ils ont passé un super moment et n’ont pas arrêté de rire (et moi avec…). C’est un spectacle drôle et touchant. Allez-y, vous ne regretterez pas !</blockquote><figcaption>Aurore B.</figcaption></figure>
+        <figure class="rev"><blockquote>C’était drôle, doux, simple, émouvant et surprenant !</blockquote><figcaption>Lau S.</figcaption></figure>
+        <figure class="rev"><blockquote>Mon fils et moi avons adoré le jeu des acteurs, qui ont un immense talent, et le message véhiculé, juste magnifique ! Je vous souhaite un énorme succès pour la suite !</blockquote><figcaption>Patricia P.</figcaption></figure>
+        <figure class="rev"><blockquote>N’hésitez pas à aller voir ce spectacle avec vos enfants, c’est d’une beauté et d’une subtilité incroyables. Comme dans « La vie est belle » de Benigni, l’émotion laisse la place au rire avant de revenir en force pour distiller un message très fort.</blockquote><figcaption>Fabian S.</figcaption></figure>
+        <figure class="rev"><blockquote>Les filles ont vraiment aimé. June m’a demandé si on pouvait retourner le voir : elle veut vraiment voir les traces de pas phosphorescentes !</blockquote><figcaption>Nina B.</figcaption></figure>
+        <figure class="rev"><blockquote>De l’émotion, de la tendresse, de la magie et de l’humour, beaucoup d’humour… Un spectacle rêvé, écrit et mis en scène par Sophie Barbi.</blockquote><figcaption>Maria U.</figcaption></figure>
+        <figure class="rev"><blockquote>Génial !! Je conseille à tout le monde d’aller voir.</blockquote><figcaption>Julie V.</figcaption></figure>
+      </div>
+    </div>
+    <div class="block" id="a-contact">
+      <div class="mailband">
+        <div><h3>Une question, une envie de programmer le spectacle ?</h3><p>Écrivez-nous, on vous répond avec plaisir.</p></div>
+        <div class="mailline"><button type="button" class="mail copyme" data-copy="lacompagniedeslousticks@hotmail.com" title="Cliquer pour copier">lacompagniedeslousticks@hotmail.com</button><button class="btn dark" data-copy="lacompagniedeslousticks@hotmail.com">Copier l’adresse</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPAGNIE -->
+<section class="page" id="compagnie" hidden data-subs="c-histoire:Notre histoire|c-equipe:L'équipe|c-partenaires:Partenaires">
+  <div class="wrap">
+    <div class="block" id="c-histoire">
+      <span class="eyebrow">Notre histoire</span>
+      <h2>Une bande de lousticks qui jouent pour de vrai</h2>
+      <p class="lead">Née de l’envie de faire du théâtre pour les plus jeunes sans jamais les prendre de haut, la compagnie se nourrit de ce que les enfants nous inspirent. Chaque création part d’une question d’enfant et se construit en allant à la rencontre des classes, avec l’envie forte que les élèves s’amusent pleinement et fassent vibrer leur imaginaire. Au fil de ce processus, nous mêlons les interrogations des enfants aux actions des adultes pour créer un théâtre vivant, joyeux et partagé.</p>
+    </div>
+    <div class="block" id="c-equipe">
+      <span class="eyebrow">L'équipe</span>
+      <div class="team">
+        <div class="member"><div class="avatar photo"><img src="team/sophie-barbi.jpg" alt="Portrait de Sophie Barbi" loading="lazy" width="400" height="400"></div><strong>Sophie Barbi</strong><small>Auteure et metteuse en scène</small></div>
+        <div class="member"><div class="avatar photo"><img src="team/lucie-de-grom.jpg" alt="Portrait de Lucie De Grom" loading="lazy" width="400" height="400"></div><strong>Lucie De Grom</strong><small>Assistante à la mise en scène</small></div>
+        <div class="member"><div class="avatar photo"><img src="team/guillaume-gagneur.jpg" alt="Portrait de Guillaume Gagneur" loading="lazy" width="400" height="400"></div><strong>Guillaume Gagneur</strong><small>Scénographe</small></div>
+        <div class="member"><div class="avatar photo"><img src="team/annick-leroy.jpg" alt="Portrait de Annick Leroy" loading="lazy" width="400" height="400"></div><strong>Annick Leroy</strong><small>Costumière</small></div>
+        <div class="member"><div class="avatar photo"><img src="team/sebastien-destrait.jpg" alt="Logo de la Compagnie des Lousticks" loading="lazy" width="400" height="400"></div><strong>Sébastien Destrait</strong><small>Régisseur</small></div>
+        <div class="member"><div class="avatar photo"><img src="team/manon-delauvaux.jpg" alt="Portrait de Manon Delauvaux" loading="lazy" width="400" height="400"></div><strong>Manon Delauvaux</strong><small>Comédienne, rôle de Juliette</small></div>
+        <div class="member"><div class="avatar photo"><img src="team/william-clobus.jpg" alt="Portrait de William Clobus" loading="lazy" width="400" height="400"></div><strong>William Clobus</strong><small>Comédien, rôle de Sacha</small></div>
+      </div>
+    </div>
+    <div class="block" id="c-partenaires">
+      <span class="eyebrow">Partenaires et soutiens</span>
+      <div class="partners"><div class="partner"><img src="partners/auderghem.png" alt="Centre culturel d’Auderghem" loading="lazy"></div><div class="partner"><img src="partners/roseraie.png" alt="La Roseraie" loading="lazy"></div><div class="partner"><img src="partners/clownkea.png" class="sq" alt="Clown Kea" loading="lazy"></div><div class="partner"><img src="partners/cc-rebecq.png" class="sq" alt="Centre culturel de Rebecq" loading="lazy"></div><div class="partner"><img src="partners/commune-rebecq.png" alt="Commune de Rebecq" loading="lazy"></div><div class="partner"><img src="partners/petit-chapeau.png" class="sq" alt="Le Petit Chapeau Rond Rouge" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECTACLES -->
+<section class="page" id="spectacles" hidden data-subs="s-tournee:En tournée|s-pedago:Dossier pédagogique|s-presentation:Dossier de présentation|s-technique:Fiche technique">
+  <div class="wrap">
+    <div class="block" id="s-tournee">
+      <span class="eyebrow">En tournée</span>
+      <div class="show">
+        <img src="img/affiche-yy-coeur.jpg" alt="Affiche du spectacle Y + Y = Cœur">
+        <div style="display:grid;gap:20px;min-width:0">
+          <h2>Y + Y = Cœur</h2>
+          <dl class="facts"><div><dt>Âge</dt><dd>7-12 ans</dd></div><div><dt>Durée</dt><dd>45 min</dd></div><div><dt>Création</dt><dd>2025</dd></div></dl>
+          <p>Y + Y = Cœur raconte l'éveil des sentiments de Juliette. À travers un livre mystérieux qui prend vie sous ses yeux, elle traverse des pages peuplées de doutes, de reflets, de mots qui blessent… mais aussi de courage, de rires et de découvertes inattendues. Guidée par Sacha, une chaussette bavarde et farfelue, Juliette affronte ses peurs et apprend à écouter ce qui se passe dans son cœur.</p>
+          <p>Tendre, drôle et lumineux, le spectacle célèbre l'amour sous toutes ses formes et rappelle que chaque histoire, même discrète ou différente, mérite d'être vécue, entendue et respectée.</p>
+          <p style="color:var(--muted);font-size:.95rem">Un bord de scène suit chaque représentation. Ateliers sur demande : pop-up, construction en objets de récupération, couture et météo intérieure.</p>
+          <dl class="credits"><dt>Texte et mise en scène</dt><dd>Sophie Barbi</dd><dt>Assistanat</dt><dd>Lucie De Grom</dd><dt>Jeu</dt><dd>Manon Delauvaux, William Clobus</dd><dt>Scénographie</dt><dd>Guillaume Gagneur</dd><dt>Costumes</dt><dd>Annick Leroy</dd><dt>Régie</dt><dd>Sébastien Destrait</dd></dl>
+          <div class="btns"><button class="btn dark" data-go="agenda">Voir les dates</button><button class="btn ghost" data-go="contact" data-tab="pro">Programmer ce spectacle</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="block" id="s-pedago">
+      <span class="eyebrow">Téléchargement · Y + Y = Cœur</span>
+      <div class="dlcard"><span class="dltype">PDF</span><div><h3>Dossier pédagogique</h3><p>Pour les enseignants, accompagnants et parents : des activités pour préparer la représentation, des clés pour lire la scénographie et des questions pour prolonger l'échange en classe ou à la maison.</p><p class="dlmeta">PDF · 17 pages · 9,8 Mo</p></div><div class="dlact"><a class="btn dark" href="docs/yy-coeur-dossier-pedagogique.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div></div>
+    </div>
+    <div class="block" id="s-presentation">
+      <span class="eyebrow">Téléchargement · Y + Y = Cœur</span>
+      <div class="dlcard"><span class="dltype">PDF</span><div><h3>Dossier de présentation</h3><p>Pour les programmateurs et partenaires : le spectacle, la note d'intention, la dramaturgie et l'équipe artistique.</p><p class="dlmeta">PDF · 9 pages · 5,8 Mo</p></div><div class="dlact"><a class="btn dark" href="docs/yy-coeur-dossier-presentation.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div></div>
+    </div>
+    <div class="block" id="s-technique">
+      <span class="eyebrow">Téléchargement · Y + Y = Cœur</span>
+      <div class="nego">
+        <p class="nego-big">Tout est négociable&nbsp;!</p>
+        <p>On a déjà joué dans de petits espaces : on s’adapte. Prenez contact avec notre régisseur Sébastien pour en discuter.</p>
+        <div class="nego-contact">
+          <strong>Sébastien Destrait, régie générale</strong>
+          <span>s.destrait@gmail.com <button class="copy" data-copy="s.destrait@gmail.com">Copier</button></span>
+          <span>+32 479 35 95 24</span>
+        </div>
+      </div>
+      <div class="dlcard"><span class="dltype">PDF</span><div><h3>Fiche technique</h3><p>Plateau, décor, son, lumière, loges et accès. Version provisoire, adaptée avec chaque lieu d’accueil.</p><p class="dlmeta">PDF · 5 pages · 0,6 Mo</p></div><div class="dlact"><a class="btn dark" href="docs/yy-coeur-fiche-technique.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div></div>
+      <div class="dlcard"><span class="dltype">PDF</span><div><h3>Plan feu</h3><p>Implantation lumière proposée : PC 1 kW, découpes, Par LED et lampe de chevet.</p><p class="dlmeta">PDF · 1 page · 21 Ko</p></div><div class="dlact"><a class="btn dark" href="docs/yy-coeur-plan-feu.pdf" target="_blank" rel="noopener">Télécharger le PDF</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="page" id="agenda" hidden data-subs="g-liste:Toutes les dates|g-public:Tout public|g-scolaire:Séances scolaires">
+  <div class="wrap">
+    <div class="block" id="g-liste">
+      <span class="eyebrow">Agenda</span>
+      <h2>Venir nous voir</h2>
+      <div class="filters" role="group" aria-label="Filtrer les dates">
+        <button data-f="all" aria-pressed="true">Toutes</button>
+        <button data-f="pub" aria-pressed="false" id="g-public">Tout public</button>
+        <button data-f="sco" aria-pressed="false" id="g-scolaire">Séances scolaires</button>
+      </div>
+      <div class="dates" id="all"></div>
+      <p style="color:var(--muted);font-size:.92rem">Pour les séances scolaires, la réservation se fait auprès de la compagnie. <button class="copy" data-go="contact" data-tab="ecole" style="margin:0">Réserver une séance</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact" hidden data-subs="k-form:Écrire|k-coords:Coordonnées">
+  <div class="wrap">
+    <div class="block" id="k-form">
+      <span class="eyebrow">Contact</span>
+      <h2>On vous écoute</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="famille" aria-selected="true">Familles</button>
+        <button role="tab" data-t="pro" aria-selected="false">Programmateurs</button>
+        <button role="tab" data-t="ecole" aria-selected="false">Écoles</button>
+      </div>
+      <p id="tabhint" class="lead"></p>
+      <form class="contact" id="cform">
+        <div class="row"><label>Nom<input id="c-nom" required></label><label>E-mail<input id="c-mail" type="email" required></label></div>
+        <div class="row" id="extra-pro" hidden><label>Structure / lieu<input id="c-structure"></label><label>Période souhaitée<input id="c-periode" placeholder="ex. mars 2027"></label></div>
+        <div class="row" id="extra-ecole" hidden><label>École<input id="c-ecole"></label><label>Classe(s)<select id="c-classe"><option>Maternelle</option><option>P1-P2</option><option>P3-P4</option><option>Plusieurs classes</option></select></label></div>
+        <label>Message<textarea id="c-msg" required></textarea></label>
+        <div><button class="btn dark">Envoyer</button></div>
+        <p class="ok" id="cok" hidden>Merci ! Votre message a bien été pris en compte. (Version de démonstration : le formulaire sera relié à l'adresse de la compagnie à la mise en ligne.)</p>
+      </form>
+    </div>
+    <div class="block" id="k-coords">
+      <span class="eyebrow">Coordonnées</span>
+      <div class="cgrid">
+        <div class="cbox cmail">
+          <h3>Écrire à la compagnie</h3>
+          <button type="button" class="cval copyme" data-copy="lacompagniedeslousticks@hotmail.com" title="Cliquer pour copier">lacompagniedeslousticks<wbr>@hotmail.com</button>
+          <div><button class="btn dark" data-copy="lacompagniedeslousticks@hotmail.com">Copier l’adresse</button></div>
+        </div>
+        <div class="cbox cdiff">
+          <h3>Diffusion</h3>
+          <p class="cval">En cours</p>
+          <p class="cnote">Pour programmer « Y + Y = Cœur », écrivez-nous en attendant.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><strong style="font-family:var(--display);font-size:1.2rem;color:#f6e9df">La Compagnie des Lousticks</strong><br><small>Théâtre jeune public · Belgique</small><br><button type="button" class="fmail copyme" data-copy="lacompagniedeslousticks@hotmail.com" title="Cliquer pour copier">lacompagniedeslousticks@hotmail.com</button></div><small>© 2026 · Mentions légales</small></div></footer>
+
+<script>
+const DATES=[
+ {d:"2027-03-11",h:"",t:"",v:"La Roseraie",c:"Bruxelles"},
+ {d:"2027-03-12",h:"",t:"",v:"La Roseraie",c:"Bruxelles"}];
+const M=["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"];
+function row(x){const dt=new Date(x.d+"T12:00");return `<div class="date"><div class="day"><b>${dt.getDate()}</b><span>${M[dt.getMonth()]}</span></div><div class="info"><strong>Y + Y = Cœur</strong><small>${x.v} · ${x.c} · ${x.h?x.h.replace(":","h"):"Horaire à confirmer"}</small></div>${x.t?`<span class="pill ${x.t}">${x.t==="pub"?"Tout public":"Scolaire"}</span>`:""}</div>`}
+document.getElementById("next").innerHTML=DATES.slice(0,3).map(row).join("");
+function renderAll(f){const l=DATES.filter(x=>f==="all"||x.t===f);document.getElementById("all").innerHTML=l.length?l.map(row).join(""):'<p class="empty">Aucune date pour ce filtre.</p>'}
+renderAll("all");
+function setFilter(f){document.querySelectorAll(".filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));renderAll(f)}
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+
+const HINT={famille:"Une question sur un spectacle ou une représentation ? Écrivez-nous.",pro:"Vous programmez une saison ? Demandez un devis, la fiche technique ou une captation.",ecole:"Réservez une séance scolaire ou faites venir le spectacle dans votre école."};
+function setTab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.getElementById("tabhint").textContent=HINT[t];document.getElementById("extra-pro").hidden=t!=="pro";document.getElementById("extra-ecole").hidden=t!=="ecole";document.getElementById("cok").hidden=true}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+setTab("famille");
+document.getElementById("cform").onsubmit=e=>{e.preventDefault();document.getElementById("cok").hidden=false};
+
+const pages=[...document.querySelectorAll("section.page")];
+const nav=document.getElementById("mainnav"),burger=document.getElementById("burger");
+function go(id,tab){
+  const p=document.getElementById(id); if(!p||!p.classList.contains("page"))return;
+  pages.forEach(s=>s.hidden=s!==p);
+  document.querySelectorAll("nav.main button").forEach(b=>{if(b.dataset.go===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  document.getElementById("subnav").innerHTML=p.dataset.subs.split("|").map(s=>{const[a,l]=s.split(":");return `<a href="#${a}" data-sub="${a}">${l}</a>`}).join("");
+  if(tab)setTab(tab);
+  nav.classList.remove("open");burger.setAttribute("aria-expanded","false");
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+  window.scrollTo({top:0});requestAnimationFrame(()=>window.scrollTo({top:0}));setTimeout(()=>window.scrollTo({top:0}),120);
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go,g.dataset.tab);return}
+  const s=e.target.closest("[data-sub]");if(s){e.preventDefault();const id=s.dataset.sub;
+    if(id==="g-public")setFilter("pub");else if(id==="g-scolaire")setFilter("sco");else if(id==="g-liste")setFilter("all");
+    const el=id.startsWith("g-")&&id!=="g-liste"?document.getElementById("g-liste"):document.getElementById(id);
+    el&&el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
+  const c=e.target.closest("[data-copy]");if(c){const t=c.dataset.copy;
+    const tip=()=>{if(!c.classList.contains("copyme")){c.textContent="Copié";return}let s=c.querySelector(".tip");if(!s){s=document.createElement("span");s.className="tip";c.appendChild(s)}s.textContent="Copié !";s.classList.add("on");clearTimeout(c._t);c._t=setTimeout(()=>s.classList.remove("on"),1600)};
+    const sel=()=>{try{const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r)}catch(_){}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(tip,sel)}else sel()}
+});
+burger.onclick=()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+const start=(location.hash||"").slice(1);
+go(pages.some(p=>p.id===start)?start:"accueil");
+</script>
+
+</body></html>
